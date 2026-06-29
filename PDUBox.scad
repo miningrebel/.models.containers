@@ -85,6 +85,7 @@ module c19_outlet(pos=[0,0,0], label="C19") {
 // ============================================================
 // IEC C20 Inlet
 // simplified inlet connector
+// Reference: https://benl.rs-online.com/web/p/iec-connectors/1739826?cm_mmc=BE-PLA-DS3A-_-google-_-CSS_BENL_NL_Pmax_0526-_--_-1739826&matchtype=&&gclsrc=aw.ds&gad_source=1&gad_campaignid=23879095608&gbraid=0AAAAADkeWNMZPGZ4PwFGtQNJRfW9qI2ZM
 // ============================================================
 
 module c20_inlet(pos=[0,0,0], label="C20 IN") {
@@ -146,17 +147,17 @@ module rack_pdu_1u(
     box([width, 8, height], [0,-8,0], pdu_face_col);
 
     // rack ears
-    rack_ear_left([-35,-8,-5], h=height+10);
-    rack_ear_right([width,-8,-5], h=height+10);
+    rack_ear_left([-35,-8,-5], h=height+10);        // Hang ear left
+    rack_ear_right([width,-8,-5], h=height+10);     // Hang ear right
 
     // breaker / status area
-    box([55, 8, 28], [18,-16,8], [0.03,0.03,0.03]);
-    led([35,-20,29], led_green, 3);
-    front_text("ON", [52,-20,29], 5, "white");
+    box([55, 8, 28], [18,-16,8], [0.03,0.03,0.03]); // Box
+    led([35,-20,29], led_green, 3);                 // The LED Display
+    front_text("ON", [52,-20,29], 5, "white");      // On text in white
 
     // outlets across front
-    usable_w = width - 120;
-    spacing = usable_w / outlets;
+    usable_w = width - 120;       // Usable width
+    spacing = usable_w / outlets; // Spacing = useable width / outlets
 
     for (i=[0:outlets-1]) {
         x = 90 + i * spacing + spacing/2 - 23;
